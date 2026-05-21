@@ -75,7 +75,7 @@ export default function AboutPage() {
 
       <footer className="border-t border-white/5">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-xs text-fuchsia-200/60">
-          <span>Built for Sui Overflow 2026 · DeepBook track</span>
+          <span>Sui Testnet · open source</span>
           <Link href="/app" className="text-fuchsia-200 hover:text-white">
             Try the builder →
           </Link>

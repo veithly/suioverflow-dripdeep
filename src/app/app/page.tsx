@@ -218,7 +218,7 @@ export default function DripDeepApp() {
         <div className="rounded-2xl border border-white/10 bg-fuchsia-500/[.04] p-6 text-sm text-fuchsia-100/80">
           <p className="text-xs uppercase tracking-[0.3em] text-fuchsia-300">Coverage</p>
           <p className="mt-3">
-            For Sui Overflow we ship the on-chain flow against Sui Testnet using the trial wallet.
+            We ship the on-chain flow against Sui Testnet using the trial wallet.
             DeepBook order placement is wired against the testnet pool; the keeper loop (try_trigger)
             runs every minute against Sui Clock. Reviewers can connect their own wallet via dApp Kit
             and watch the same flow against their address.

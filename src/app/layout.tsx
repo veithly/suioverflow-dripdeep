@@ -3,7 +3,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://suioverflow-dripdeep.veithly.workers.dev"),
+  metadataBase: new URL("https://dripdeep.veithly.workers.dev"),
   title: "DripDeep — Conditional DCA on DeepBook",
   description:
     "Pick an asset, add one condition, set an amount. One PTB mints a Sui strategy object that fires DeepBook orders only when your condition is true.",

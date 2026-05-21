@@ -1,48 +1,75 @@
-# DripDeep
+<p align="center">
+  <img src="public/brand/wordmark.svg" alt="DripDeep" width="320" />
+</p>
 
-### Conditional DCA. On DeepBook. No scripts.
+<p align="center">
+  <b>DripDeep</b> — Conditional dollar-cost averaging on DeepBook, no bot needed.
+</p>
 
-*"Buy SUI every Friday — but only if down 5%." Three drop-downs. One PTB.*
+<p align="center">
+  <a href="https://dripdeep.veithly.workers.dev"><img alt="Live" src="https://img.shields.io/badge/Live-dripdeep.veithly.workers.dev-e879f9?style=for-the-badge"></a>
+  <a href="https://dripdeep.veithly.workers.dev/app"><img alt="Open app" src="https://img.shields.io/badge/Open_app-/app-0ea5e9?style=for-the-badge"></a>
+  <a href="https://nextjs.org"><img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge"></a>
+  <a href="https://sui.io"><img alt="Sui Testnet" src="https://img.shields.io/badge/Sui_Testnet-live-4DA2FF?style=for-the-badge"></a>
+  <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge"></a>
+</p>
 
-[![Live Builder](https://img.shields.io/badge/Live_Builder-Open-22c55e?style=for-the-badge)](https://dripdeep.vercel.app/builder)
-[![Sui Overflow 2026](https://img.shields.io/badge/Hackathon-Sui_Overflow_2026-0891b2?style=for-the-badge)](https://overflow.sui.io/)
-[![Track](https://img.shields.io/badge/Track-DeepBook-f59e0b?style=for-the-badge)](#)
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="DripDeep hero" width="880" />
+</p>
 
-**Quick links:**
-[Combined Pitch+Demo](./pitch/recording/combined.mp4) ·
-[Builder](https://dripdeep.vercel.app/builder) ·
-[PRD](./project_prd.md)
+## Why DripDeep
 
----
+Plain DCA — buying $50 every Friday — is rigid. It buys at every price, including the local top. Modern traders want conditional DCA: "$50 every Friday if SUI dipped 5 % below the 7-day average." Building that today means custodial bots, off-chain schedulers, or sitting on TradingView all day. DripDeep makes the strategy an on-chain object: anyone can ping `try_trigger()`, the rule is enforced in Move, the fill happens on DeepBook.
 
-## Why DripDeep is different
+## What it does
 
-| | Coinbase | Binance | Off-chain bot | **DripDeep** |
-| --- | --- | --- | --- | --- |
-| Conditional rules | no | no | yes (code) | **yes (no code)** |
-| On-chain auditable | no | no | no | **yes** |
-| Strategy giftable | no | no | no | **yes (Sui object)** |
-| Custody | exchange | exchange | bot operator | **self** |
+Open the app. Pick the input and output assets — SUI / USDC, SUI / wETH, USDC / DEEP, whatever DeepBook lists. Add one condition: a percentage move below an N-day average. Set the amount. Click Mint Strategy.
 
-## How it works
+A strategy object lands on Sui Testnet. A keeper (or anyone) can call `try_trigger(strategy)` — if the condition holds, the Move call invokes the DeepBook order. If the condition is false, nothing happens. Watch the history feed: every fired and skipped trigger is logged with the on-chain digest.
 
-```mermaid
-flowchart LR
-  user[User] -->|builder PTB| strat[Strategy object]
-  clock[Sui Clock tick] -->|try_trigger| strat
-  strat -->|condition false| skip[Skip]
-  strat -->|condition true| db[DeepBook order]
-  db -->|fill| wallet[User wallet]
+<p align="center">
+  <img src="docs/screenshots/flow.png" alt="DripDeep primary flow" width="880" />
+</p>
+
+## Architecture
+
+Next.js 15 + Mysten dApp Kit + DeepBook Move bindings. A `Strategy` shared object holds the conditional rule + asset pair + size. `try_trigger(strategy)` reads the current TWAP from a curated oracle and emits a DeepBook market order if the threshold passes. Full pipeline in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+
+## Quick start
+
+```bash
+pnpm install
+cp .env.example .env.local   # fill SUI_FULLNODE_URL + LLM key (see below)
+pnpm dev                     # http://localhost:3150
 ```
 
-## Track fit — DeepBook
+Required env vars:
+- `SUI_FULLNODE_URL` — Sui Testnet RPC endpoint (default: `https://fullnode.testnet.sui.io:443`)
+- `SUI_DEMO_PRIVATE_KEY` — Ed25519 secret key for the hosted-wallet ("Try instantly") flow. Leave blank to require a connected wallet.
+- `STEPFUN_API_KEY` (or `OPENAI_API_KEY`) — reasoning engine key, only required for the AI-driven flows.
 
-| Rubric | Hit |
-| --- | --- |
-| DeepBook orderbook | Every trigger fires a DeepBook order |
-| Trading application | Conditional DCA = recurring spot-takers |
-| Composable | Strategy is a Sui object; can wrap into a portfolio |
-| Mass adoption | DCA is the #1 retail strategy globally |
+Production build + Cloudflare deploy:
+
+```bash
+pnpm build
+pnpm run deploy   # opennextjs-cloudflare deploy
+```
+
+End-to-end smoke test:
+
+```bash
+pnpm test:e2e
+```
+
+## Tech stack
+
+- **Next.js 15** App Router · React 19 · Tailwind v4 · shadcn/ui base
+- **@mysten/dapp-kit-react** for wallet connection + transaction signing
+- **@mysten/sui** for PTB construction + RPC
+- **OpenNext** for Cloudflare Workers deployment
+- **Playwright** for end-to-end test coverage
 
 ## License
-MIT.
+
+MIT © veithly
