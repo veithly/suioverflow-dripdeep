@@ -19,6 +19,8 @@
     "SUI_FULLNODE_URL": "https://fullnode.testnet.sui.io:443",
     "NEXT_PUBLIC_SUI_FULLNODE_URL": "https://fullnode.testnet.sui.io:443",
     "NEXT_PUBLIC_APP_URL": "https://dripdeep.veithly.workers.dev",
+    "NEXT_PUBLIC_MOVE_PACKAGE_ID": "0x74436e36e7d5c8400eadaa9d10540a6f9c7d328705bf2241211009b5a3b5d5c6",
+    "MOVE_PACKAGE_ID": "0x74436e36e7d5c8400eadaa9d10540a6f9c7d328705bf2241211009b5a3b5d5c6",
     "STEPFUN_API_BASE": "https://api.stepfun.com/v1",
     "STEPFUN_LLM_MODEL": "step-3.6",
     "OPENAI_LLM_MODEL": "gpt-4o-mini",

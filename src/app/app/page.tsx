@@ -181,7 +181,7 @@ export default function DripDeepApp() {
                   Step 3 · Strategy active
                 </span>
                 <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[10px] text-emerald-200">
-                  {result.mode === "real" ? `Real PTB · ${result.signer}` : "Dry-run (no signer)"}
+                  {result.mode === "real" ? `Real Move call · ${result.signer}` : "Dry-run (no signer)"}
                 </span>
               </div>
               {result.digest ? (
